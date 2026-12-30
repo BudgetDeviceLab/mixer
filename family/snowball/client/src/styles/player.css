@@ -1,0 +1,1187 @@
+@import './base.css';
+
+.player {
+  position: fixed;
+  inset: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* -- Joining ------------------------------------------------------------- */
+
+#join {
+  height: 100%;
+}
+
+.screen {
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 5vh;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 12%, #fff 0 3px, transparent 4px),
+    radial-gradient(circle at 68% 30%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 40%, #fff 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 48%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 6% 62%, #fff 0 3px, transparent 4px),
+    radial-gradient(ellipse 120% 26% at 30% 104%, #fff 0 70%, transparent 71%),
+    radial-gradient(ellipse 120% 30% at 85% 106%, #dfe9fb 0 70%, transparent 71%),
+    linear-gradient(#14235e, #4a5fae 70%, #e8a0a8 100%);
+}
+
+.screen .title {
+  font-size: min(17vw, 84px);
+}
+
+.screen .title span {
+  display: block;
+  font-size: 0.72em;
+}
+
+.card {
+  width: min(100%, 380px);
+  padding: 24px;
+  border-radius: 28px;
+  background: #fff;
+  color: #1d2b5e;
+  box-shadow: 0 14px 40px rgb(10 20 60 / 0.4);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+
+.card label,
+.card p {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.card input {
+  width: 100%;
+  padding: 14px;
+  border: 3px solid #c9d6ef;
+  border-radius: 16px;
+  font: 600 26px var(--ui);
+  text-align: center;
+  color: inherit;
+  background: #f5f8ff;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: var(--pine);
+}
+
+.card .error {
+  font-size: 17px;
+  color: var(--berry);
+}
+
+.card .error:empty {
+  display: none;
+}
+
+.big-button {
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--berry);
+  box-shadow: 0 6px 0 #97182a;
+  color: #fff;
+  font: 700 27px var(--ui);
+}
+
+.big-button:active {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 #97182a;
+}
+
+.big-button:disabled {
+  opacity: 0.6;
+}
+
+.big-button.second {
+  background: var(--pine);
+  box-shadow: 0 6px 0 #1d6245;
+}
+
+.link {
+  padding: 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 18px var(--ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.screen h2 {
+  margin: 0;
+  max-width: 14em;
+  font: 700 min(9.5vw, 44px) / 1.02 var(--title);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.screen > .big-button {
+  width: min(100%, 340px);
+}
+
+.screen .small {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.85;
+  text-align: center;
+}
+
+#welcome-face {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* -- Photos -------------------------------------------------------------- */
+
+#step-photos,
+#step-look {
+  gap: min(2.4vh, 18px);
+  background: linear-gradient(#14235e, #3c50a0);
+}
+
+#photo-dots {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+
+#photo-dots i {
+  width: 15px;
+  height: 15px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+#photo-dots .done {
+  background: #fff;
+}
+
+#photo-dots .now {
+  background: var(--gold);
+  border-color: var(--gold);
+  scale: 1.25;
+}
+
+#photo-message {
+  margin: 0;
+  max-width: 340px;
+  font-size: 18px;
+  text-align: center;
+}
+
+#photo-message:empty {
+  display: none;
+}
+
+.faces-emoji {
+  font-size: 44px !important;
+}
+
+#step-photos .card p {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+#frame {
+  position: relative;
+  /* Leaves room above for the hat, and below for the button. */
+  width: min(88vw, 48vh, 420px);
+  aspect-ratio: 1;
+  margin-top: min(9vh, 70px);
+  border-radius: 34px;
+  background: #0c1640;
+  touch-action: none;
+  flex: none;
+}
+
+#frame video,
+#frame img,
+#shown-photo {
+  position: absolute;
+}
+
+/* The guide covers the corners, so only the sides need cutting off. */
+#frame video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 34px;
+  transform: scaleX(-1);
+}
+
+#frame img {
+  max-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+#frame:has(#adjust-image:not([hidden])) {
+  overflow: hidden;
+}
+
+#shown-photo {
+  inset: 10%;
+  animation: snap 0.35s;
+}
+
+#shown-photo canvas {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes snap {
+  from {
+    filter: brightness(4);
+    scale: 1.08;
+  }
+}
+
+#guide {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hood {
+  fill: #c22535;
+  clip-path: inset(0 round 8px);
+}
+
+.fur,
+.brim,
+.pom {
+  fill: #fff;
+}
+
+.fur {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 0.1 6.6;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.hat {
+  fill: #e23b4b;
+}
+
+/* While fitting a picture, let them see what's around the oval. */
+#frame:has(#adjust-image:not([hidden])) .hood {
+  opacity: 0.6;
+}
+
+#frame:has(#adjust-image:not([hidden])) :is(.hat, .brim, .pom) {
+  display: none;
+}
+
+#capture {
+  width: 92px;
+  height: 92px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--berry);
+  background-clip: content-box;
+  padding: 5px;
+  flex: none;
+}
+
+/* Keep their places while a new photo is shown, so nothing jumps about. */
+[data-mode='shown'] :is(#capture, .link) {
+  visibility: hidden;
+}
+
+#capture:active {
+  scale: 0.92;
+}
+
+#zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 340px);
+}
+
+#zoom {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  accent-color: var(--gold);
+}
+
+#review {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: min(100%, 460px);
+}
+
+#review button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 18px var(--ui);
+}
+
+#review canvas {
+  width: 100%;
+}
+
+/* -- Costume ------------------------------------------------------------- */
+
+#stage {
+  width: min(100%, 420px);
+  flex: 1 1 200px;
+  min-height: 170px;
+  max-height: 340px;
+}
+
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#costumes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(100%, 420px);
+}
+
+#costumes button {
+  padding: 2px 2px 6px;
+  border: 4px solid transparent;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font: 600 15px var(--ui);
+}
+
+#costumes canvas {
+  display: block;
+  height: min(11vh, 88px);
+  margin: 0 auto;
+}
+
+#costumes [aria-pressed='true'] {
+  border-color: var(--gold);
+  background: rgb(255 255 255 / 0.28);
+}
+
+#colors {
+  display: flex;
+  gap: 8px;
+}
+
+#colors button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 3px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+}
+
+#colors [aria-pressed='true'] {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+/* -- Rules --------------------------------------------------------------- */
+
+#step-rules {
+  gap: min(3vh, 22px);
+}
+
+#rules-message {
+  margin: 0;
+  max-width: 340px;
+  font-size: 19px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.rules button {
+  border: 4px solid transparent;
+  color: #fff;
+  font-family: var(--ui);
+}
+
+.rules [aria-pressed='true'] {
+  border-color: var(--gold);
+}
+
+#rules-choices {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 380px);
+}
+
+#rules-choices button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: rgb(16 24 56 / 0.5);
+  text-align: left;
+}
+
+#rules-choices [aria-pressed='true'] {
+  background: rgb(16 24 56 / 0.8);
+}
+
+#rules-choices b {
+  font-size: 23px;
+}
+
+#rules-choices span {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* Short screens: keep the button that moves things along within reach. */
+.screen > .big-button:not(.second),
+#capture {
+  position: sticky;
+  bottom: 12px;
+  z-index: 1;
+}
+
+@media (orientation: portrait) and (max-height: 640px) {
+  #frame {
+    width: 40vh;
+    margin-top: 7vh;
+  }
+
+  .small[data-in='adjust'] {
+    display: none;
+  }
+
+  #stage {
+    flex-basis: 120px;
+    min-height: 120px;
+  }
+
+  #costumes canvas {
+    height: 8vh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #step-name:not([hidden]),
+  #step-welcome:not([hidden]) {
+    flex-flow: row wrap;
+    align-content: safe center;
+    gap: 12px 5vw;
+  }
+
+  .screen .title {
+    max-width: 38%;
+    font-size: min(8vw, 60px);
+  }
+
+  .screen .card {
+    padding: 16px 24px;
+    gap: 8px;
+  }
+
+  #welcome-face {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* Phones held sideways: picture on the left, everything else on the right. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #step-photos:has(#frame:not([hidden])),
+  #step-look:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: min-content;
+    /* 'safe' keeps the top reachable when it doesn't all fit. */
+    place-content: safe center;
+    place-items: center;
+  }
+
+  #frame {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    width: 66vh;
+  }
+
+  #stage {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    align-self: stretch;
+    max-height: none;
+  }
+
+  #rules-choices {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    width: min(100%, 640px);
+  }
+
+  #step-photos:has(#frame:not([hidden])) > :not(#frame),
+  #step-look > :not(#stage) {
+    grid-column: 2;
+  }
+
+  #costumes canvas {
+    height: 12vh;
+  }
+
+  .screen h2 {
+    font-size: 30px;
+  }
+}
+
+.notice {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 22 64 / 0.7);
+}
+
+/* -- Menu ---------------------------------------------------------------- */
+
+#menu-button {
+  position: fixed;
+  /* Above notices, so there is always a way out. */
+  z-index: 25;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+#menu-button,
+#fullscreen {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(16 24 56 / 0.62);
+  color: #fff;
+}
+
+#menu-button svg,
+#fullscreen svg {
+  display: block;
+  width: 28px;
+  margin: auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#menu {
+  z-index: 30;
+}
+
+#menu .big-button {
+  padding: 13px;
+  font-size: 22px;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #menu .card {
+    width: min(100%, 560px);
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* While the game is drawn sideways (see layout.ts), these have to match it. */
+#game.sideways:not([hidden]) ~ #menu-button {
+  top: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  right: calc(10px + env(safe-area-inset-right, 0px));
+  rotate: 90deg;
+}
+
+#game.sideways:not([hidden]) ~ .notice .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vh - 60px, 560px);
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+
+#game.sideways:not([hidden]) ~ #menu .card {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* -- Playing ------------------------------------------------------------- */
+
+#game {
+  /* Size and rotation are set by layout.ts. */
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Drawn sideways on a portrait screen, so the notch is on the game's left. */
+#game.sideways {
+  --safe-top: env(safe-area-inset-right, 0px);
+  --safe-right: env(safe-area-inset-bottom, 0px);
+  --safe-bottom: env(safe-area-inset-left, 0px);
+  --safe-left: env(safe-area-inset-top, 0px);
+}
+
+#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#score {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(16px + var(--safe-left));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 18px 3px 4px;
+  border-radius: 40px;
+  background: rgb(16 24 56 / 0.62);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#score-value {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 21px;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #4a2c00;
+  font-size: 25px;
+}
+
+#score-face {
+  width: 54px;
+  height: 54px;
+}
+
+#fullscreen {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  /* Beside the menu button. */
+  right: calc(74px + var(--safe-right));
+  touch-action: none;
+  pointer-events: auto;
+}
+
+#score.bump #score-value {
+  animation: bump 0.4s;
+}
+
+@keyframes bump {
+  35% {
+    scale: 1.5;
+  }
+}
+
+#reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border: 3px solid rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(16 24 56 / 0.45), inset 0 0 0 1.5px rgb(16 24 56 / 0.45);
+  transition: scale 0.12s, border-color 0.12s;
+}
+
+#reticle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+#reticle.likely {
+  border-color: #ff4757;
+  scale: 1.25;
+}
+
+#toasts {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.toast {
+  padding: 7px 20px;
+  border-radius: 24px;
+  background: rgb(16 24 56 / 0.75);
+  font-size: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: toast 2s both;
+}
+
+.toast.good {
+  background: var(--pine);
+}
+
+.toast.bad {
+  background: var(--berry);
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+  }
+  9% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  14%,
+  80% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+#stick {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  margin: -66px;
+  border: 3px solid rgb(255 255 255 / 0.5);
+  border-radius: 50%;
+  background: rgb(16 24 56 / 0.28);
+  opacity: 0.65;
+}
+
+#stick.active {
+  opacity: 1;
+}
+
+#stick-knob {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9d8f5);
+  box-shadow: 0 4px 10px rgb(16 24 56 / 0.4);
+}
+
+#throw {
+  position: absolute;
+  right: calc(26px + var(--safe-right));
+  bottom: calc(22px + var(--safe-bottom));
+  width: 116px;
+  height: 116px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  /* A ring that fills up as the next snowball gets ready. */
+  background: conic-gradient(var(--gold) calc(var(--ready, 1) * 360deg), rgb(16 24 56 / 0.45) 0);
+  color: #35539c;
+  font: 700 17px var(--ui);
+  touch-action: none;
+  pointer-events: auto;
+}
+
+#throw i {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #fff 30%, #cfdef8 85%);
+}
+
+#throw span {
+  position: relative;
+}
+
+#throw.pressed {
+  scale: 0.92;
+}
+
+#splats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splat {
+  position: absolute;
+  background: radial-gradient(circle at 40% 35%, #fff 45%, #dbe7fc 100%);
+  animation: splat 1.3s ease-in both;
+}
+
+@keyframes splat {
+  0% {
+    scale: 0.2;
+    opacity: 1;
+  }
+  7% {
+    scale: 1.1;
+  }
+  45% {
+    scale: 1;
+    opacity: 0.95;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 50px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Mouse and keyboard players don't need the thumb controls. */
+  #stick,
+  #throw span {
+    display: none;
+  }
+}
+
+/* -- Training ------------------------------------------------------------ */
+
+#lesson {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: 50%;
+  translate: -50% 0;
+  width: min(54%, 470px);
+  padding: 10px 20px 12px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.94);
+  color: #1d2b5e;
+  text-align: center;
+  box-shadow: 0 6px 20px rgb(8 16 48 / 0.35);
+}
+
+#lesson.new {
+  animation: snap 0.35s;
+}
+
+#lesson p {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 5.2vmin, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+#lesson-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#lesson-dots i {
+  width: 34px;
+  height: 7px;
+  border-radius: 4px;
+  background: #d5def2;
+}
+
+#lesson-dots .now {
+  background: var(--gold);
+}
+
+#lesson-dots .done {
+  background: var(--pine);
+}
+
+[data-lesson='done'] #lesson {
+  background: var(--pine);
+  color: #fff;
+}
+
+[data-lesson='done'] #lesson p {
+  margin: 4px 0 2px;
+  font-size: 25px;
+}
+
+#skip-training {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(16px + var(--safe-left));
+  padding: 13px 11px;
+  border: 0;
+  border-radius: 16px;
+  background: rgb(16 24 56 / 0.62);
+  color: #fff;
+  font: 600 14px var(--ui);
+  touch-action: none;
+  pointer-events: auto;
+}
+
+/* No points to score here, so the instructions get that space. */
+[data-lesson] #score,
+[data-lesson='done'] :is(#skip-training, #reticle, #lesson-dots) {
+  display: none;
+}
+
+[data-lesson] #toasts {
+  top: calc(118px + var(--safe-top));
+}
+
+/* Only the control being taught stands out. */
+[data-lesson='move'] #throw,
+[data-lesson='aim'] #throw,
+[data-lesson='throw'] #stick:not(.active) {
+  opacity: 0.35;
+}
+
+[data-lesson='move'] #stick,
+[data-lesson='throw'] #throw {
+  animation: beckon 1.1s infinite;
+}
+
+@keyframes beckon {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 209 102 / 0.9);
+  }
+  100% {
+    box-shadow: 0 0 0 34px rgb(255 209 102 / 0);
+  }
+}
+
+/* Which way to turn, when the goal is out of sight. */
+.look {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--gold);
+  font-size: 58px;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgb(8 16 48 / 0.7);
+  animation: nudge 0.8s infinite alternate ease-in-out;
+}
+
+#look-left {
+  left: calc(18px + var(--safe-left));
+}
+
+#look-right {
+  right: calc(18px + var(--safe-right));
+}
+
+@keyframes nudge {
+  to {
+    scale: 1.25;
+    opacity: 0.6;
+  }
+}
+
+/* A ghostly thumb showing the movement to make. */
+#thumb {
+  display: none;
+  position: absolute;
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgb(8 16 48 / 0.6));
+}
+
+[data-lesson='move'] #stick:not(.active) ~ #training #thumb {
+  display: block;
+  left: calc(74px + var(--safe-left));
+  bottom: 42px;
+  animation: thumb-up 1.6s infinite ease-in-out;
+}
+
+[data-lesson='aim'] #thumb {
+  display: block;
+  right: 24%;
+  bottom: 24%;
+  animation: thumb-across 2.2s infinite ease-in-out;
+}
+
+@keyframes thumb-up {
+  0%,
+  15% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    translate: 0 -46px;
+    opacity: 0;
+  }
+}
+
+@keyframes thumb-across {
+  0%,
+  100% {
+    translate: 60px 0;
+  }
+  50% {
+    translate: -60px 0;
+  }
+}
+
+/* -- Knocked out --------------------------------------------------------- */
+
+.is-out :is(#score, #reticle, #stick, #throw) {
+  display: none;
+}
+
+#out {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + var(--safe-bottom));
+  translate: -50% 0;
+  padding: 8px 30px 12px;
+  border-radius: 26px;
+  background: rgb(16 24 56 / 0.75);
+  text-align: center;
+  white-space: nowrap;
+}
+
+#out h2 {
+  margin: 0;
+  font: 700 clamp(30px, 11vmin, 56px) / 1.1 var(--title);
+}
+
+#out p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* -- Someone has won ----------------------------------------------------- */
+
+.won .hud > :not(#victory),
+.won #splats {
+  display: none;
+}
+
+#victory {
+  position: absolute;
+  inset: 0 calc(24px + var(--safe-right)) 0 50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+#victory h2 {
+  margin: 0;
+  font: 700 clamp(36px, 13vmin, 90px) / 1 var(--title);
+  text-shadow: 0 0.04em 0 var(--berry), 0 0.09em 0.25em rgb(0 0 0 / 0.5);
+  overflow-wrap: anywhere;
+}
+
+#victory p {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+#victory-wait {
+  opacity: 0.8;
+}
+
+#next-game {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  animation: snap 0.35s;
+}
+
+#next-game button {
+  touch-action: none;
+  pointer-events: auto;
+}
+
+/* Only the names fit here. */
+#next-rules {
+  display: flex;
+  gap: 8px;
+}
+
+#next-rules span {
+  display: none;
+}
+
+#next-rules button {
+  padding: 8px 12px;
+  border-width: 3px;
+  border-radius: 14px;
+  background: rgb(16 24 56 / 0.62);
+  font-size: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #thumb {
+    display: none !important;
+  }
+}

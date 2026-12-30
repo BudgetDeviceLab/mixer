@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Sign in - Code Mixer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Placeholder: keep it out of search engines until there is something to find. -->
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700%7COpen+Sans:300,400,700">
+    <link rel="stylesheet" href="assets/css/icons-fonts.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <div id="wrap" class="boxed">
+      <div class="grey-bg">
+
+        <div class="header-transporent-bg-black">
+
+          <!-- HEADER -->
+          <header id="nav" class="header header-1 black-header">
+            <div class="header-wrapper">
+              <div class="container-m-30 clearfix">
+                <div class="logo-row">
+                  <div class="logo-container-2">
+                    <div class="logo-2">
+                      <a href="index.html" class="site-logo">CODE <b>MIXER</b></a>
+                    </div>
+                  </div>
+                  <div class="menu-btn-respons-container">
+                    <button type="button" class="navbar-toggle btn-navbar collapsed" data-toggle="collapse" data-target="#main-menu .navbar-collapse" aria-label="Menu">
+                      <span aria-hidden="true" class="icon_menu hamb-mob-icon"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="main-menu-container">
+                <div class="container-m-30 clearfix">
+                  <div id="main-menu">
+                    <div class="navbar navbar-default" role="navigation">
+                      <nav class="collapse collapsing navbar-collapse right-1024">
+                        <ul class="nav navbar-nav">
+                          <li><a href="index.html#how"><div class="main-menu-title">HOW IT WORKS</div></a></li>
+                          <li><a href="index.html#snowball"><div class="main-menu-title">SNOWBALL FIGHT</div></a></li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div class="site-bar"></div>
+        </div>
+
+        <section class="page-section">
+          <div class="container site-section site-narrow">
+            <form id="email-form">
+              <h1 class="title-fs-45">SIGN <span class="bold">IN</span></h1>
+              <p>We'll email you a 6-digit code. If you're new, this creates your account too.</p>
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="email" maxlength="254" required autofocus>
+              <button type="submit" class="button medium gray hover-dark">SEND THE CODE</button>
+              <p class="site-message" role="alert"></p>
+            </form>
+
+            <form id="code-form" hidden>
+              <h1 class="title-fs-45">ENTER YOUR <span class="bold">CODE</span></h1>
+              <p>We sent it to <b id="sent-to"></b>. It works for 10 minutes.</p>
+              <label for="code">6-digit code</label>
+              <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required>
+              <button type="submit" class="button medium gray hover-dark">SIGN IN</button>
+              <p class="site-message" role="alert"></p>
+              <p><button type="button" id="start-again" class="site-link">Use another address or get a new code</button></p>
+            </form>
+          </div>
+        </section>
+
+        <footer class="page-section text-center p-50-cont">
+          <div class="container">
+            <div class="footer-copy">&copy; 2026 Code Mixer</div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <script src="assets/js/jquery-1.11.2.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/signin.js"></script>
+  </body>
+</html>

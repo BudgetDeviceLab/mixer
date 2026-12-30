@@ -1,0 +1,30 @@
+{
+  "codemixer": {
+    "public-url": "https://mixer.devicegenius.ai",
+    "repositories": "data/repositories",
+    "log-sign-in-codes": true,
+    "allow-test-upgrade": true
+  },
+  "server": {
+    "port": 443,
+    "ssl": { "bundle": "site" }
+  },
+  "spring": {
+    "datasource": {
+      "username": "codemixer",
+      "password": "CHANGE-ME"
+    },
+    "ssl": {
+      "bundle": {
+        "pem": {
+          "site": {
+            "keystore": {
+              "certificate": "file:../certs/site.crt",
+              "private-key": "file:../certs/STAR.devicegenius.ai_key.txt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

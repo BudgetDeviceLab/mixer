@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Christmas Snowball Showdown – TV</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>" />
+    <script type="module" src="/src/host/main.ts"></script>
+  </head>
+  <body class="host waiting">
+    <canvas id="view"></canvas>
+
+    <h1 class="title">Christmas <span>Snowball Showdown</span></h1>
+    <p id="rules"><b id="rules-name"></b> <span id="goal"></span></p>
+
+    <section id="join-card">
+      <div id="qr"></div>
+      <div class="join-text">
+        <p class="scan">Scan to join the fight!</p>
+        <p id="join-url"></p>
+        <p class="waiting-text">Waiting for players…</p>
+      </div>
+    </section>
+
+    <section id="leaderboard">
+      <h2>Leaderboard <small id="player-count"></small></h2>
+      <ol id="ranks"></ol>
+    </section>
+
+    <section id="victory" hidden>
+      <h2 id="victory-title"></h2>
+      <p id="victory-next"></p>
+    </section>
+
+    <section id="feed" aria-live="polite"></section>
+    <div id="camera-mode"></div>
+    <button id="menu-button">☰ Menu</button>
+    <section id="menu" hidden>
+      <div id="bot-row">
+        <span>Practice bots</span>
+        <button id="bots-less" aria-label="Remove a bot">−</button>
+        <b id="bot-count">0</b>
+        <button id="bots-more" aria-label="Add a bot">+</button>
+        <button id="bots-none">Remove all</button>
+      </div>
+      <div id="menu-actions"></div>
+    </section>
+    <div id="connection" hidden>Lost touch with the server. Reconnecting…</div>
+    <div id="confirm" hidden>
+      <p>Start a new game?</p>
+      <p class="small">Everyone's score starts again. Pick the rules:</p>
+      <div id="confirm-rules"></div>
+      <button id="confirm-no"><kbd>N</kbd>No, carry on</button>
+    </div>
+  </body>
+</html>

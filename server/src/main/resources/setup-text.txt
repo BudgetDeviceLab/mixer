@@ -1,0 +1,26 @@
+Please set up the Code Mixer game "{{title}}" on this computer. I may be new to this, so say briefly what you are doing at each step, and ask me before installing anything.
+
+1. Check for git, and for Node.js 26 or newer. If either is missing, offer to install it:
+   Windows: winget install Git.Git, winget install OpenJS.NodeJS
+   Mac: xcode-select --install for git, and the installer from https://nodejs.org for Node.js
+   A newly installed program may need a new terminal before it is found.
+
+2. Sign this computer in to my Code Mixer account. The code below is mine, works once, and stops working {{minutes}} minutes after I copied this. This command saves the sign-in in git's own password store without showing it. On Windows, write curl.exe instead of curl.
+
+   curl -fsS --data-urlencode "code={{code}}" --data-urlencode "computer=$(hostname)" {{site}}/web/setup/redeem | git credential approve
+
+   If it fails, stop and tell me to copy new setup text from {{site}}/account.html.
+
+3. Download the shared Code Mixer folder into my home folder, unless I ask for somewhere else, and then the game inside it. If the {{shared}} folder is already there, run git pull in it instead of cloning it again. If the game is already there too, leave it alone.
+
+   git clone {{repositories}}/{{shared}}.git {{shared}}
+   git clone {{repositories}}/{{name}}.git {{shared}}/{{folder}}
+
+4. In the {{shared}} folder, run: npm install
+
+5. Read AGENTS.md in the {{shared}} folder and in {{shared}}/{{folder}}. They explain how the project works and how to save my changes.
+
+6. In {{shared}}/{{folder}}, start the game in the background with: npm start
+   It prints two addresses. Open the Television one in my browser, and tell me how to join from a phone on the same Wi-Fi. If the computer asks whether Node.js may accept connections, I should allow it.
+
+When it works, tell me where the project is and how to start it again, and suggest one small, fun rule I could ask you to change first.

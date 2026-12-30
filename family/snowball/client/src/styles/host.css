@@ -1,0 +1,498 @@
+@import './base.css';
+
+/* Everything is sized relative to the screen, so it reads the same from the
+   sofa on any television. */
+.host {
+  --u: min(1vw, 1.78vh);
+  font-size: calc(1.7 * var(--u));
+  cursor: default;
+}
+
+.host.idle-mouse {
+  cursor: none;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.host .title {
+  position: fixed;
+  top: calc(2 * var(--u));
+  left: calc(2.6 * var(--u));
+  font-size: calc(4 * var(--u));
+  text-align: left;
+  transition: font-size 1s, top 1s, left 1s, translate 1s;
+}
+
+.waiting .title {
+  top: 9vh;
+  left: 50%;
+  translate: -50% 0;
+  font-size: calc(9.5 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.title span {
+  display: block;
+}
+
+/* -- Joining ------------------------------------------------------------- */
+
+#join-card {
+  position: fixed;
+  right: calc(2 * var(--u));
+  bottom: calc(2 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.6 * var(--u));
+  padding: calc(1 * var(--u));
+  border-radius: calc(1.6 * var(--u));
+  background: #fff;
+  color: #1d2b5e;
+  text-align: center;
+  box-shadow: 0 calc(0.6 * var(--u)) calc(2.4 * var(--u)) rgb(8 16 48 / 0.45);
+}
+
+#join-card p {
+  margin: 0;
+}
+
+#qr {
+  width: calc(12 * var(--u));
+  aspect-ratio: 1;
+}
+
+#qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scan {
+  font-weight: 700;
+}
+
+#join-url {
+  font-size: calc(1.15 * var(--u));
+  font-weight: 500;
+}
+
+.waiting-text {
+  display: none;
+  color: var(--pine);
+  font-weight: 600;
+  animation: breathe 2.4s infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.waiting #join-card,
+.big-qr #join-card {
+  right: 50%;
+  translate: 50% 0;
+  bottom: 9vh;
+  flex-direction: row;
+  gap: calc(3 * var(--u));
+  padding: calc(2 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u));
+}
+
+.waiting #qr,
+.big-qr #qr {
+  width: calc(24 * var(--u));
+}
+
+.waiting .join-text,
+.big-qr .join-text {
+  display: grid;
+  gap: calc(1.4 * var(--u));
+}
+
+.waiting .scan,
+.big-qr .scan {
+  font-size: calc(3.8 * var(--u));
+}
+
+.waiting #join-url,
+.big-qr #join-url {
+  font-size: calc(2.3 * var(--u));
+}
+
+.waiting .waiting-text {
+  display: block;
+  font-size: calc(2.2 * var(--u));
+}
+
+.big-qr #join-card {
+  z-index: 5;
+}
+
+/* -- Live information ---------------------------------------------------- */
+
+.waiting #rules,
+.waiting #leaderboard,
+.waiting #feed {
+  display: none;
+}
+
+#leaderboard {
+  position: fixed;
+  top: calc(2 * var(--u));
+  right: calc(2 * var(--u));
+  width: calc(25 * var(--u));
+  padding: calc(1.1 * var(--u)) calc(1.3 * var(--u));
+  border-radius: calc(1.6 * var(--u));
+  background: rgb(16 26 70 / 0.72);
+}
+
+#leaderboard h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 calc(0.6 * var(--u));
+  font: 700 calc(2.7 * var(--u)) / 1 var(--title);
+}
+
+#leaderboard small {
+  font: 500 calc(1.35 * var(--u)) var(--ui);
+  opacity: 0.8;
+}
+
+#ranks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: calc(0.3 * var(--u));
+}
+
+/* Eight of these have to fit above the QR code. */
+#ranks li {
+  display: grid;
+  grid-template-columns: calc(2.7 * var(--u)) 1fr auto;
+  align-items: center;
+  gap: calc(0.8 * var(--u));
+  padding: calc(0.2 * var(--u)) calc(0.9 * var(--u)) calc(0.2 * var(--u)) calc(0.35 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: rgb(255 255 255 / 0.1);
+  font-size: calc(1.9 * var(--u));
+  font-weight: 600;
+}
+
+#ranks li:first-child {
+  background: linear-gradient(90deg, #f5b52f, #ffd97a);
+  color: #4a2c00;
+}
+
+/* After the first, so that a leader who is out doesn't stay golden. */
+#ranks li.out {
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.55);
+}
+
+#ranks .out img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+#ranks img {
+  display: block;
+  width: calc(2.7 * var(--u));
+  height: calc(2.7 * var(--u));
+  border-radius: 50%;
+}
+
+#ranks span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.full-board #leaderboard {
+  z-index: 6;
+  right: 50%;
+  translate: 50% 0;
+  width: calc(64 * var(--u));
+}
+
+.full-board #ranks {
+  grid-template-columns: 1fr 1fr;
+}
+
+#feed {
+  position: fixed;
+  left: calc(2.4 * var(--u));
+  bottom: calc(3.6 * var(--u));
+  display: grid;
+  justify-items: start;
+  gap: calc(0.7 * var(--u));
+}
+
+#feed p {
+  margin: 0;
+  padding: calc(0.7 * var(--u)) calc(1.7 * var(--u));
+  border-radius: calc(2.4 * var(--u));
+  background: rgb(16 26 70 / 0.78);
+  font-size: calc(2.1 * var(--u));
+  font-weight: 500;
+  animation: arrive 0.35s backwards;
+}
+
+#feed b {
+  font-weight: 700;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: calc(-4 * var(--u)) 0;
+  }
+}
+
+/* Below the title. */
+#rules {
+  position: fixed;
+  top: calc(10.8 * var(--u));
+  left: calc(2.4 * var(--u));
+  margin: 0;
+  padding: calc(0.5 * var(--u)) calc(1.3 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: rgb(16 26 70 / 0.78);
+  font-size: calc(1.55 * var(--u));
+  font-weight: 500;
+}
+
+#rules-name {
+  margin-right: 0.3em;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* -- Someone has won ----------------------------------------------------- */
+
+#victory {
+  position: fixed;
+  left: 39%;
+  bottom: calc(3.4 * var(--u));
+  translate: -50% 0;
+  width: calc(68 * var(--u));
+  text-align: center;
+  animation: rise 0.8s 0.4s backwards;
+}
+
+#victory h2 {
+  margin: 0;
+  font: 700 calc(8.4 * var(--u) * var(--fit, 1)) / 1 var(--title);
+  white-space: nowrap;
+  text-shadow: 0 0.04em 0 var(--berry), 0 0.09em 0.25em rgb(0 0 0 / 0.5);
+}
+
+#victory p {
+  margin: calc(0.8 * var(--u)) 0 0;
+  font-size: calc(2.5 * var(--u));
+  font-weight: 600;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: -50% calc(5 * var(--u));
+  }
+}
+
+.won .title,
+.won #feed,
+.won #rules {
+  display: none;
+}
+
+/* -- Operator ------------------------------------------------------------ */
+
+#camera-mode {
+  position: fixed;
+  left: 50%;
+  top: calc(2.4 * var(--u));
+  translate: -50% 0;
+  padding: calc(0.6 * var(--u)) calc(1.8 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: rgb(16 26 70 / 0.8);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+#camera-mode.shown {
+  opacity: 1;
+}
+
+/* The button appears when the mouse moves, and otherwise stays out of shot. */
+#menu-button {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  bottom: calc(1.4 * var(--u));
+  translate: -50% 0;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+.idle-mouse #menu-button {
+  opacity: 0;
+}
+
+#menu-button,
+#menu button {
+  padding: calc(0.7 * var(--u)) calc(1.5 * var(--u));
+  border: 0;
+  border-radius: calc(1.1 * var(--u));
+  background: rgb(16 26 70 / 0.85);
+  color: #fff;
+  font: 600 calc(1.6 * var(--u)) var(--ui);
+  cursor: pointer;
+}
+
+#menu {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(6.4 * var(--u));
+  translate: -50% 0;
+  width: calc(46 * var(--u));
+  padding: calc(1.6 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: #fff;
+  color: #1d2b5e;
+  box-shadow: 0 calc(0.8 * var(--u)) calc(4 * var(--u)) rgb(8 16 48 / 0.55);
+}
+
+#menu button {
+  background: #e4ebfa;
+  color: inherit;
+}
+
+#menu button:hover {
+  background: #cfdcf8;
+}
+
+#menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#bot-row {
+  display: flex;
+  align-items: center;
+  gap: calc(0.8 * var(--u));
+  margin-bottom: calc(1.2 * var(--u));
+  padding-bottom: calc(1.2 * var(--u));
+  border-bottom: 2px solid #e4ebfa;
+  font-size: calc(1.8 * var(--u));
+  font-weight: 600;
+}
+
+#bot-row span {
+  flex: 1;
+}
+
+#bot-count {
+  min-width: 1.6em;
+  text-align: center;
+  font-size: calc(2.4 * var(--u));
+}
+
+#menu-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(0.8 * var(--u));
+}
+
+#menu-actions button {
+  display: flex;
+  justify-content: space-between;
+}
+
+#menu kbd {
+  margin: 0;
+}
+
+kbd {
+  display: inline-block;
+  margin: 0 0.3em 0 0.9em;
+  padding: 0 0.45em;
+  border-radius: 0.3em;
+  background: #fff;
+  color: var(--night);
+  font: 700 1em var(--ui);
+}
+
+#confirm,
+#connection {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: calc(2.4 * var(--u)) calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--berry);
+  font-size: calc(2.8 * var(--u));
+  font-weight: 700;
+  text-align: center;
+}
+
+#confirm p {
+  margin: 0;
+}
+
+#confirm .small {
+  margin-top: calc(0.4 * var(--u));
+  font-size: calc(1.8 * var(--u));
+  font-weight: 500;
+}
+
+#confirm-rules {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(27 * var(--u));
+  gap: calc(1.2 * var(--u));
+  margin: calc(1.6 * var(--u)) 0;
+}
+
+#confirm button {
+  padding: calc(0.8 * var(--u)) calc(1.4 * var(--u));
+  border: calc(0.3 * var(--u)) solid transparent;
+  border-radius: calc(1.4 * var(--u));
+  background: rgb(255 255 255 / 0.2);
+  color: inherit;
+  font: 600 calc(2 * var(--u)) var(--ui);
+  cursor: pointer;
+}
+
+#confirm button:hover {
+  background: rgb(255 255 255 / 0.32);
+}
+
+/* The rules being played now. */
+#confirm .current {
+  border-color: var(--gold);
+}
+
+#confirm kbd {
+  margin-left: 0;
+}
+
+#confirm small {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.3;
+}

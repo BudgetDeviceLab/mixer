@@ -1,0 +1,52 @@
+:root {
+  --night: #14235e;
+  --night-deep: #0c1640;
+  --snow: #f4f8ff;
+  --berry: #d62839;
+  --gold: #ffd166;
+  --pine: #2d8a5f;
+  --title: 'Mountains of Christmas', cursive;
+  --ui: 'Fredoka Variable', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night-deep);
+  color: var(--snow);
+  font-family: var(--ui);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 0.95;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0.04em 0 var(--berry), 0 0.09em 0.25em rgb(0 0 0 / 0.5);
+}
+
+.debug {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  bottom: 4px;
+  translate: -50% 0;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.6);
+  font: 12px/1.4 ui-monospace, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}

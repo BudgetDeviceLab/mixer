@@ -1,0 +1,33 @@
+{
+  "name": "@codemixer/networking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What every Code Mixer game needs to put phones and a TV in the same room",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "exports": {
+    "./host/*": "./host/*.ts",
+    "./client/*": "./client/*.ts",
+    "./shared/*": "./shared/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "qrcode": "1.5.4",
+    "socket.io": "4.8.4",
+    "socket.io-client": "4.8.4",
+    "vite": "8.4.6"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
+    "typescript": "7.1.2"
+  }
+}

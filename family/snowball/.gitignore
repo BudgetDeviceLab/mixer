@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-test/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Certificates and private keys must never be committed.
+certs/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Players' names and photographs.
+data/

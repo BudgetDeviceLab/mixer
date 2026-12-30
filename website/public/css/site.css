@@ -1,0 +1,145 @@
+/* Our own styles, on top of the template in assets/. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep headings clear of the fixed menu. */
+section[id] {
+  scroll-margin-top: 60px;
+}
+
+.site-logo,
+.site-logo:hover,
+.site-logo:focus {
+  color: #fff;
+  font: 300 20px/1 Lato, Arial, sans-serif;
+  letter-spacing: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-hero {
+  background-image: url(../assets/images/landing-video-bg.jpg);
+}
+
+/* The template spaces letters so widely that the headline wraps. */
+.site-hero .sm-content-cont h1 {
+  letter-spacing: 4px;
+}
+
+.site-lead {
+  font: 300 26px/1.4 Lato, Arial, sans-serif;
+}
+
+.site-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.site-section p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.site-dark {
+  background: #303236;
+}
+
+.site-dark .title-fs-45,
+.site-dark p {
+  color: #fff;
+}
+
+.site-dark .line-3-100 {
+  margin-bottom: 30px;
+  background: #fff;
+}
+
+.site-section .site-message {
+  min-height: 28px;
+  margin-top: 20px;
+}
+
+/* Signing in and the account page. */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Fills in behind the menu on pages without a picture. */
+.site-bar {
+  height: 90px;
+}
+
+.site-narrow {
+  max-width: 480px;
+}
+
+.site-narrow label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.site-narrow input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #777;
+  background: #fff;
+  color: #222;
+  font-size: 18px;
+}
+
+#code {
+  font-size: 26px;
+  letter-spacing: 6px;
+}
+
+.site-narrow input:focus-visible,
+.site-game textarea:focus-visible,
+.site-link:focus-visible,
+.button:focus-visible {
+  outline: 3px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.site-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.site-heading {
+  margin: 40px 0 10px;
+  color: #4b4e53;
+  font: 700 20px/1.4 "Open Sans", Arial, sans-serif;
+}
+
+.site-game {
+  padding-bottom: 30px;
+  border-bottom: 1px solid #ddd;
+}
+
+.site-game textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #777;
+  font: 13px/1.5 Consolas, Menlo, monospace;
+}
+
+.site-game [data-setup-box] {
+  margin-top: 25px;
+}
+
+.site-signed-in {
+  margin-top: 50px !important;
+}

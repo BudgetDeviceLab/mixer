@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Your account - Code Mixer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Placeholder: keep it out of search engines until there is something to find. -->
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700%7COpen+Sans:300,400,700">
+    <link rel="stylesheet" href="assets/css/icons-fonts.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body>
+    <div id="wrap" class="boxed">
+      <div class="grey-bg">
+
+        <div class="header-transporent-bg-black">
+
+          <!-- HEADER -->
+          <header id="nav" class="header header-1 black-header">
+            <div class="header-wrapper">
+              <div class="container-m-30 clearfix">
+                <div class="logo-row">
+                  <div class="logo-container-2">
+                    <div class="logo-2">
+                      <a href="index.html" class="site-logo">CODE <b>MIXER</b></a>
+                    </div>
+                  </div>
+                  <div class="menu-btn-respons-container">
+                    <button type="button" class="navbar-toggle btn-navbar collapsed" data-toggle="collapse" data-target="#main-menu .navbar-collapse" aria-label="Menu">
+                      <span aria-hidden="true" class="icon_menu hamb-mob-icon"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="main-menu-container">
+                <div class="container-m-30 clearfix">
+                  <div id="main-menu">
+                    <div class="navbar navbar-default" role="navigation">
+                      <nav class="collapse collapsing navbar-collapse right-1024">
+                        <ul class="nav navbar-nav">
+                          <li><a href="index.html#how"><div class="main-menu-title">HOW IT WORKS</div></a></li>
+                          <li><a href="index.html#snowball"><div class="main-menu-title">SNOWBALL FIGHT</div></a></li>
+                          <li><a href="#signout" id="sign-out"><div class="main-menu-title">SIGN OUT</div></a></li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div class="site-bar"></div>
+        </div>
+
+        <section class="page-section">
+          <div id="account" class="container site-section" hidden>
+            <h1 class="title-fs-45">YOUR <span class="bold">GAMES</span></h1>
+            <p id="account-message" class="site-message" role="alert"></p>
+            <div id="games"></div>
+
+            <h2 class="site-heading">Your plan</h2>
+            <p id="plan"></p>
+            <p id="test-upgrade" hidden>
+              <button type="button" class="button medium thin gray hover-dark"></button>
+              <br><small>For testing. No payment is taken.</small>
+            </p>
+
+            <h2 class="site-heading">Your computers</h2>
+            <p id="no-computers">None yet. A computer appears here once it has been set up.</p>
+            <table id="computers" class="table" hidden>
+              <thead><tr><th>Computer</th><th>Added</th><th>Last used</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+
+            <p class="site-signed-in">Signed in as <b id="account-email"></b></p>
+          </div>
+        </section>
+
+        <template id="game">
+          <div class="site-game">
+            <h2 class="site-heading" data-title></h2>
+            <p data-description></p>
+            <p data-saved></p>
+            <button type="button" class="button medium gray hover-dark" data-setup>SET UP ON A COMPUTER</button>
+            <div data-setup-box hidden>
+              <p>Copy this, paste it into Claude Code or Codex on the laptop you'll play from, and it does the rest. It works once, for 30 minutes, so don't share it.</p>
+              <textarea readonly rows="12" aria-label="Setup text" data-setup-text></textarea>
+              <button type="button" class="button medium thin gray hover-dark" data-copy>COPY</button>
+            </div>
+          </div>
+        </template>
+
+        <footer class="page-section text-center p-50-cont">
+          <div class="container">
+            <div class="footer-copy">&copy; 2026 Code Mixer</div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <script src="assets/js/jquery-1.11.2.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/account.js"></script>
+  </body>
+</html>

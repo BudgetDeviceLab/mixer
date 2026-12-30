@@ -1,0 +1,9 @@
+# Each game is a git repository of its own.
+family/
+my/
+
+node_modules/
+package-lock.json
+.env
+.DS_Store
+*.log

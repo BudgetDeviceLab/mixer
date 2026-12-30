@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#14235e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Christmas Snowball Showdown</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>" />
+    <script type="module" src="/src/player/main.ts"></script>
+  </head>
+  <body class="player">
+    <main id="join">
+      <section id="step-name" class="screen" hidden>
+        <h1 class="title">Christmas <span>Snowball Showdown</span></h1>
+        <form id="name-form" class="card">
+          <label for="name">What's your name?</label>
+          <input id="name" name="name" autocomplete="given-name" autocapitalize="words" autocorrect="off"
+            spellcheck="false" enterkeyhint="next" placeholder="Your name" />
+          <button class="big-button">Next</button>
+          <p id="name-error" class="error" role="alert"></p>
+        </form>
+        <p id="browser-tip" class="small" hidden>This looks like a QR scanner's own browser. The game works best in Chrome.</p>
+      </section>
+
+      <section id="step-welcome" class="screen" hidden>
+        <h1 class="title">Christmas <span>Snowball Showdown</span></h1>
+        <div class="card">
+          <img id="welcome-face" alt="" />
+          <p id="welcome-title"></p>
+          <button id="welcome-play" class="big-button">Jump back in!</button>
+          <button id="welcome-change" class="link">Change my name, face or costume</button>
+          <button id="welcome-other" class="link">I'm someone else</button>
+        </div>
+      </section>
+
+      <!-- Parts of this step appear according to its mode; see photos.ts. -->
+      <section id="step-photos" class="screen" hidden>
+        <p id="photo-dots" data-in="live pick adjust shown"><i></i><i></i><i></i></p>
+        <h2 id="photo-title"></h2>
+        <p id="photo-message" role="status"></p>
+
+        <div class="card" data-in="intro">
+          <p class="faces-emoji">😄 😠 😱</p>
+          <p>We'll take three photos: <b>happy</b>, <b>fierce</b> and <b>shocked</b>. They go on your character!</p>
+          <p class="small">Photos are only shown in this game, and are kept on the laptop that runs it.</p>
+        </div>
+
+        <div id="frame" data-in="live adjust shown">
+          <video id="camera" playsinline muted autoplay data-in="live"></video>
+          <img id="adjust-image" alt="" draggable="false" data-in="adjust" />
+          <div id="shown-photo" data-in="shown"></div>
+          <!-- The oval matches PHOTO in shared/look.ts and FRAME_SHARE in develop.ts. -->
+          <svg id="guide" viewBox="0 0 100 100" aria-hidden="true">
+            <path class="hood" fill-rule="evenodd"
+              d="M0 0H100V100H0Z M18 50A32 38.4 0 0 0 82 50A32 38.4 0 0 0 18 50Z" />
+            <ellipse class="fur" cx="50" cy="50" rx="35" ry="41.4" />
+            <path class="hat" d="M20 14C28 -14 52 -26 84 -14C92 -10 96 -2 95 7C88 -1 82 -3 76 -1L80 14Z" />
+            <circle class="pom" cx="95" cy="9" r="6.5" />
+            <rect class="brim" x="13" y="6" width="74" height="13" rx="6.5" />
+          </svg>
+        </div>
+
+        <div id="review" data-in="review"></div>
+        <p class="small" data-in="review">Tap a face to take it again.</p>
+
+        <label id="zoom-row" data-in="adjust">
+          <span>Smaller</span>
+          <input id="zoom" type="range" min="0.6" max="4" step="0.01" value="1" aria-label="Zoom" />
+          <span>Bigger</span>
+        </label>
+        <p class="small" data-in="adjust">Drag the picture to move it.</p>
+
+        <button id="camera-on" class="big-button" data-in="intro"></button>
+        <button id="capture" data-in="live shown" aria-label="Take the photo"></button>
+        <button id="take-photo" class="big-button" data-in="pick">Take a photo</button>
+        <button id="choose-photo" class="big-button second" data-in="pick">Choose a picture</button>
+        <button id="use-photo" class="big-button" data-in="adjust">Use this photo</button>
+        <button id="photos-done" class="big-button" data-in="review">Looks great!</button>
+        <button id="use-files" class="link" data-in="live shown">Use a saved picture instead</button>
+        <button id="skip-photos" class="link" data-in="intro live shown pick review">Skip, give me a cartoon face</button>
+        <input id="file-camera" type="file" accept="image/*" capture="user" hidden />
+        <input id="file-library" type="file" accept="image/*" hidden />
+      </section>
+
+      <section id="step-look" class="screen" hidden>
+        <h2>Pick your costume</h2>
+        <div id="stage"></div>
+        <div id="costumes"></div>
+        <div id="colors"></div>
+        <button id="look-done" class="big-button">Let's play!</button>
+      </section>
+
+      <section id="step-rules" class="screen" hidden>
+        <h2 id="rules-title"></h2>
+        <p id="rules-message" role="status"></p>
+        <div id="rules-choices" class="rules"></div>
+        <button id="rules-done" class="big-button">Let's play!</button>
+      </section>
+    </main>
+
+    <div id="game" hidden>
+      <canvas id="view"></canvas>
+      <div id="splats"></div>
+      <div class="hud">
+        <div id="score">
+          <canvas id="score-face" width="112" height="112"></canvas>
+          <b id="score-value">0</b><span id="score-name"></span>
+        </div>
+        <button id="fullscreen" data-not-a-control aria-label="Full screen" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+        </button>
+        <div id="reticle"></div>
+        <div id="toasts" aria-live="polite"></div>
+        <div id="stick"><div id="stick-knob"></div></div>
+        <button id="throw" aria-label="Throw a snowball"><i></i><span>THROW</span></button>
+
+        <div id="training" hidden>
+          <div id="lesson" aria-live="polite">
+            <p id="lesson-text"></p>
+            <div id="lesson-dots"></div>
+          </div>
+          <button id="skip-training" data-not-a-control>Skip training</button>
+          <div id="look-left" class="look" hidden>◀</div>
+          <div id="look-right" class="look" hidden>▶</div>
+          <div id="thumb" aria-hidden="true">👆</div>
+        </div>
+
+        <div id="out" hidden>
+          <h2>You're out!</h2>
+          <p id="out-standing"></p>
+        </div>
+
+        <div id="victory" hidden>
+          <h2 id="victory-title"></h2>
+          <p id="victory-place"></p>
+          <p id="victory-wait"></p>
+          <div id="next-game">
+            <div id="next-rules" class="rules" role="group" aria-label="Rules for the next game"></div>
+            <button id="play-again" class="big-button" data-not-a-control>Play again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="notice" class="notice" hidden>
+      <div class="card">
+        <p id="notice-text"></p>
+        <button id="notice-button" class="big-button"></button>
+      </div>
+    </div>
+
+    <button id="menu-button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    <div id="menu" class="notice" hidden>
+      <div class="card">
+        <button id="menu-close" class="big-button"></button>
+        <button id="menu-practice" class="big-button second" data-playing>Practice the controls</button>
+        <button id="menu-change" class="big-button second" data-playing>New photos or costume</button>
+        <button id="menu-fullscreen" class="big-button second">Full screen</button>
+        <button id="menu-reload" class="big-button second">Reload the page</button>
+        <button id="menu-leave" class="big-button second" data-playing>Leave the game</button>
+      </div>
+    </div>
+  </body>
+</html>

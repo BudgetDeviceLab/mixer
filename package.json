@@ -1,0 +1,21 @@
+{
+  "name": "codemixer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "networking",
+    "family/*"
+  ],
+  "scripts": {
+    "snowball": "npm run dev --workspace family/snowball",
+    "snowball:demo": "npm run demo --workspace family/snowball",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspaces",
+    "check": "npm run check --workspaces",
+    "publish-games": "node tools/publish.mjs",
+    "server": "node tools/server.mjs"
+  }
+}

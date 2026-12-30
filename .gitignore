@@ -1,0 +1,32 @@
+node_modules/
+dist/
+dist-test/
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log
+
+# Settings that may hold secrets. Copy .env.example instead.
+.env
+.env.*
+!.env.example
+server/config.json
+server/create-database.sql
+
+# Certificates and private keys must never be committed.
+certs/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+
+# Customers' repositories, when the server keeps them here.
+server/data/
+
+# The development server started by tools/server.mjs.
+server/.running/
